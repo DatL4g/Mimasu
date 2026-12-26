@@ -22,8 +22,9 @@ data object ArchUtils {
     }
 
     @JvmStatic
-    fun supportsRive(): Boolean {
-        return !isX86(fallback = true) && !isX86_64(fallback = true)
+   fun supportsRive(): Boolean {
+    return !isX86(fallback = true) && !isX86_64(fallback = true)
+        && primaryABI()?.startsWith("armeabi") != true
     }
 
     private fun primaryABI(): String? {
